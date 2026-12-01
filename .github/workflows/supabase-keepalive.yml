@@ -1,0 +1,43 @@
+# Richiamo giornaliero del progetto Supabase "mavilo-ordini".
+# Sul piano gratuito Supabase sospende i progetti con poca attività negli ultimi 7 giorni.
+# Questo lavoro fa alcune letture al giorno. Riduce il rischio, ma non lo garantisce.
+name: Richiamo Supabase mavilo-ordini
+
+on:
+  schedule:
+    - cron: '23 1,7,13,19 * * *' # 4 volte al giorno (orario UTC)
+  workflow_dispatch: # avvio manuale dalla scheda Actions
+  pull_request:
+    paths:
+      - '.github/workflows/supabase-keepalive.yml'
+
+permissions: {}
+
+jobs:
+  richiamo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://ahewfgkxywwpupopgkgs.supabase.co
+      # Chiave "publishable": è fatta per stare nel codice pubblico.
+      # I dati restano protetti dalle regole RLS (senza accesso non si legge nessun ordine).
+      SUPABASE_KEY: sb_publishable_5xoOKbS_k5OPsp9nhn7mGQ_cNzFA2EC
+    steps:
+      - name: Letture sul database
+        run: |
+          for tabella in ordini foto_ordini ordini; do
+            risposta=$(curl --silent --show-error --fail-with-body \
+              --retry 3 --retry-delay 20 --max-time 30 \
+              --header "apikey: $SUPABASE_KEY" \
+              "$SUPABASE_URL/rest/v1/$tabella?select=id&limit=1") || {
+              echo "::error::Lettura di $tabella fallita. Controlla se il progetto Supabase è in pausa."
+              exit 1
+            }
+            # Senza accesso la risposta deve essere vuota: se arrivano righe, le regole RLS sono troppo aperte.
+            if [ "$risposta" != "[]" ]; then
+              echo "::error::Risposta inattesa da $tabella: controlla le regole di accesso (RLS)."
+              exit 1
+            fi
+            echo "$tabella: ok"
+            sleep 10
+          done
