@@ -774,30 +774,9 @@ function useCmsGallery() {
   }, []);
   return items;
 }
-const TESTIMONIALS = [{
-  quote: "La mia torta nuziale era più di quello che avevo sognato. Ogni fiore sembrava reale, ogni dettaglio raccontava la nostra storia. Un'emozione indescrivibile.",
-  author: "Sofia & Marco",
-  event: "Matrimonio · Napoli",
-  stars: 5
-}, {
-  quote: "Ho ordinato una torta di compleanno per mia madre e ci ha commossi tutti. La cura, i colori, la delicatezza dei fiori di zucchero. Un'opera d'arte vera.",
-  author: "Chiara R.",
-  event: "Compleanno · Napoli",
-  stars: 5
-}, {
-  quote: "Professionalità, puntualità e una torta che ha lasciato tutti senza parole. I fiori di zucchero erano identici a quelli reali. Consigliatissima!",
-  author: "Luisa & Giovanni",
-  event: "Anniversario · Napoli",
-  stars: 5
-}, {
-  quote: "Sweet table da sogno per il battesimo di mia figlia. Ogni pezzo era una scultura perfetta. Tutte le mamme mi hanno chiesto il contatto. Grazie infinite!",
-  author: "Federica M.",
-  event: "Battesimo · Napoli",
-  stars: 5
-}];
 const FAQS = [{
   q: "Con quanto anticipo devo prenotare?",
-  a: "Per torte nuziali e grandi eventi consigliamo di contattarci almeno 3-6 mesi prima. Per torte di compleanno e occasioni più piccole, 3-4 settimane sono generalmente sufficienti. Non esitare a scriverci: troveremo insieme la soluzione migliore."
+  a: "Per torte scenografiche e grandi eventi consigliamo di contattarci almeno 3-6 settimane prima. Per torte di compleanno e occasioni più piccole, 2-3 settimane sono generalmente sufficienti. Non esitare a scriverci: troveremo insieme la soluzione migliore."
 }, {
   q: "Posso personalizzare completamente il design?",
   a: "Assolutamente sì. Ogni creazione MAVILO DOLCE nasce da un dialogo profondo con il cliente. Non esistono template o repliche: possiamo lavorare a partire da foto, palette colori, un fiore preferito, o anche solo un'emozione da trasmettere."
@@ -3241,125 +3220,78 @@ function VideoSection() {
   }));
 }
 
-/* ── TESTIMONIALS CAROUSEL ── */
+/* ── FASCIA "PERCHÉ SCEGLIERCI" (al posto delle recensioni, finché non arrivano quelle vere) ── */
 function Testimonial() {
-  const [idx, setIdx] = useState(0);
-  const [key, setKey] = useState(0);
-  const timer = useRef(null);
   useReveal();
-  const scheduleNext = useCallback(() => {
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => {
-      if (!document.hidden) {
-        setIdx(i => (i + 1) % TESTIMONIALS.length);
-        setKey(k => k + 1);
-      }
-      scheduleNext();
-    }, 6000);
-  }, []);
-  const go = useCallback(n => {
-    setIdx(n);
-    setKey(k => k + 1);
-    scheduleNext();
-  }, [scheduleNext]);
-  useEffect(() => {
-    scheduleNext();
-    return () => clearTimeout(timer.current);
-  }, []);
-  const t = TESTIMONIALS[idx];
+  const punti = [{
+    t: 'Premiata in gara',
+    d: "Medaglie d'oro e di bronzo al Wedding Cake Competition Awards (MSC) e al Puglia Cake Festival 2026."
+  }, {
+    t: 'Fatta a mano, su misura',
+    d: 'Ogni creazione nasce da un progetto costruito insieme a te: niente modelli già pronti.'
+  }, {
+    t: 'Preventivo gratuito',
+    d: 'Scrivici su WhatsApp: rispondiamo senza impegno.'
+  }];
   return /*#__PURE__*/React.createElement("section", {
     className: "testimonial-bg section-pad",
-    "aria-label": "Recensioni clienti"
+    "aria-label": "Perché scegliere Mavilo Dolce"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      maxWidth: 780,
+      maxWidth: 980,
       margin: '0 auto',
       textAlign: 'center',
       padding: '0 1.25rem'
     }
   }, /*#__PURE__*/React.createElement("div", {
-    className: "reveal",
     style: {
-      color: '#D4AF37',
-      fontSize: '2.5rem',
-      fontFamily: 'Georgia,serif',
-      lineHeight: 1,
-      marginBottom: '1.5rem',
-      opacity: 0.6
-    },
-    "aria-hidden": "true"
-  }, "\""), /*#__PURE__*/React.createElement("blockquote", {
-    key: key,
-    className: "testi-anim",
-    style: {
-      fontFamily: 'Playfair Display,serif',
-      fontStyle: 'italic',
-      fontSize: 'clamp(1.1rem,2.8vw,1.65rem)',
-      fontWeight: 400,
-      color: 'rgba(255,255,255,0.88)',
-      lineHeight: 1.65,
-      letterSpacing: '0.02em',
-      marginBottom: '2rem',
-      minHeight: 'clamp(90px,15vw,130px)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center'
+      display: 'grid',
+      gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))',
+      gap: '2rem'
     }
-  }, t.quote), /*#__PURE__*/React.createElement("div", {
-    key: key + 'a',
-    className: "testi-anim"
+  }, punti.map((p, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    className: "reveal"
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       width: 38,
       height: 1,
       background: 'rgba(212,175,55,0.4)',
-      margin: '0 auto 1.2rem'
+      margin: '0 auto 1rem'
     }
   }), /*#__PURE__*/React.createElement("div", {
     style: {
-      display: 'flex',
-      justifyContent: 'center',
-      gap: 4,
-      marginBottom: '1.2rem'
+      fontFamily: 'Playfair Display,serif',
+      fontStyle: 'italic',
+      fontSize: '1.25rem',
+      color: 'rgba(255,255,255,0.9)',
+      marginBottom: '0.6rem'
     }
-  }, Array.from({
-    length: t.stars || 5
-  }).map((_, i) => /*#__PURE__*/React.createElement("svg", {
-    key: i,
-    width: "14",
-    height: "14",
-    viewBox: "0 0 24 24",
-    fill: "#D4AF37"
-  }, /*#__PURE__*/React.createElement("polygon", {
-    points: "12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-  })))), /*#__PURE__*/React.createElement("div", {
+  }, p.t), /*#__PURE__*/React.createElement("div", {
     style: {
+      fontFamily: 'Lato',
+      fontSize: '0.85rem',
+      lineHeight: 1.8,
+      color: 'rgba(255,255,255,0.55)'
+    }
+  }, p.d)))), /*#__PURE__*/React.createElement("a", {
+    href: "https://g.page/r/CajwyLah1p60EAE/review",
+    target: "_blank",
+    rel: "noopener noreferrer",
+    className: "reveal",
+    style: {
+      display: 'inline-block',
+      marginTop: '2.5rem',
       fontFamily: 'Lato',
       fontSize: '0.72rem',
       letterSpacing: '0.22em',
       textTransform: 'uppercase',
-      color: '#D4AF37'
+      color: '#D4AF37',
+      borderBottom: '1px solid rgba(212,175,55,0.5)',
+      paddingBottom: 4,
+      textDecoration: 'none'
     }
-  }, t.author), /*#__PURE__*/React.createElement("div", {
-    style: {
-      fontFamily: 'Lato',
-      fontSize: '0.7rem',
-      letterSpacing: '0.12em',
-      color: 'rgba(255,255,255,0.3)',
-      marginTop: '0.25rem'
-    }
-  }, t.event)), /*#__PURE__*/React.createElement("div", {
-    className: "testi-dots",
-    role: "tablist",
-    "aria-label": "Seleziona recensione"
-  }, TESTIMONIALS.map((_, i) => /*#__PURE__*/React.createElement("button", {
-    key: i,
-    className: `testi-dot${i === idx ? ' active' : ''}`,
-    onClick: () => go(i),
-    role: "tab",
-    "aria-selected": i === idx,
-    "aria-label": `Recensione ${i + 1}`
-  })))));
+  }, "Hai ordinato da noi? Lascia una recensione")));
 }
 
 /* ── FAQ ── */
